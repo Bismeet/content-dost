@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { creatorsData, type CreatorItem } from '../content/siteContent';
 
@@ -9,7 +9,6 @@ interface CreatorRowProps {
   creators: CreatorItem[];
   direction: 'left' | 'right';
   speedPxPerSec: number;
-  isPausedRef: RefObject<boolean>;
 }
 
 function CreatorCard({ creator, isDuplicate = false }: { creator: CreatorItem; isDuplicate?: boolean }) {
@@ -36,9 +35,20 @@ function CreatorCard({ creator, isDuplicate = false }: { creator: CreatorItem; i
   );
 }
 
-function CreatorMarqueeRow({ creators, direction, speedPxPerSec, isPausedRef }: CreatorRowProps) {
+function CreatorMarqueeRow({ creators, direction, speedPxPerSec }: CreatorRowProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const firstGroupRef = useRef<HTMLDivElement>(null);
+  const isPausedRef = useRef(false);
+
+  const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return;
+    isPausedRef.current = true;
+  };
+
+  const handlePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return;
+    isPausedRef.current = false;
+  };
 
   useEffect(() => {
     const track = trackRef.current;
@@ -101,10 +111,15 @@ function CreatorMarqueeRow({ creators, direction, speedPxPerSec, isPausedRef }: 
       resizeObserver?.disconnect();
       window.removeEventListener('resize', updateWidth);
     };
-  }, [direction, speedPxPerSec, isPausedRef]);
+  }, [direction, speedPxPerSec]);
 
   return (
-    <div className={`creators-wall-row creators-wall-row--${direction}`}>
+    <div
+      className={`creators-wall-row creators-wall-row--${direction}`}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onPointerCancel={handlePointerLeave}
+    >
       <div ref={trackRef} className="creators-wall-track">
         <div ref={firstGroupRef} className="creators-wall-group">
           {creators.map((creator) => (
@@ -126,18 +141,6 @@ function CreatorMarqueeRow({ creators, direction, speedPxPerSec, isPausedRef }: 
 }
 
 export default function CreatorsWall() {
-  const isPausedRef = useRef(false);
-
-  const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'touch') return;
-    isPausedRef.current = true;
-  };
-
-  const handlePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'touch') return;
-    isPausedRef.current = false;
-  };
-
   return (
     <section
       id="creators"
@@ -156,23 +159,16 @@ export default function CreatorsWall() {
         </header>
       </div>
 
-      <div
-        className="creators-wall-stage"
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-        onPointerCancel={handlePointerLeave}
-      >
+      <div className="creators-wall-stage">
         <CreatorMarqueeRow
           creators={FIRST_ROW_CREATORS}
           direction="left"
           speedPxPerSec={32}
-          isPausedRef={isPausedRef}
         />
         <CreatorMarqueeRow
           creators={SECOND_ROW_CREATORS}
           direction="right"
           speedPxPerSec={26}
-          isPausedRef={isPausedRef}
         />
       </div>
 
