@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import HeroScroll from './components/HeroScroll';
+import CreatorsWall from './components/CreatorsWall';
 import Services from './components/Services';
 import SelectedWork from './components/SelectedWork';
 import Process from './components/Process';
@@ -28,6 +29,7 @@ export default function App() {
             <ShootingStarsBackground />
             <PostHeroEffects />
             <div className="post-hero-content">
+              <CreatorsWall />
               <Services />
               <SelectedWork />
               <Process />

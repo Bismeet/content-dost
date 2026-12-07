@@ -49,6 +49,12 @@ export interface FAQItem {
   answer: string;
 }
 
+export interface CreatorItem {
+  id: string;
+  name: string;
+  image: string;
+}
+
 // ─── SINGLE SOURCE OF TRUTH: SERVICES ────────────────────────────
 export const servicesData: ServiceItem[] = [
   {
@@ -254,6 +260,23 @@ export const faqData: FAQItem[] = [
     question: "How do we start a project?",
     answer: "Start by filling out the contact form with your goals, content needs, and timelines. From there, we review the brief and reach out with the best next step."
   }
+];
+
+export const creatorsData: CreatorItem[] = [
+  { id: "sham-sharma", name: "Sham Sharma", image: "/creators/sham-sharma.jpg" },
+  { id: "sarthak-goswami", name: "Sarthak Goswami", image: "/creators/sarthak-goswami.jpg" },
+  { id: "harsh-bajpai", name: "Harsh Bajpai", image: "/creators/harsh-bajpai.jpg" },
+  { id: "karan-atwal", name: "Karan Atwal", image: "/creators/karan-atwal.jpg" },
+  { id: "kaumil-gajera", name: "Kaumil Gajera", image: "/creators/kaumil-gajera.jpg" },
+  { id: "priyanka-dubey", name: "Priyanka Dubey", image: "/creators/priyanka-dubey.jpg" },
+  { id: "robin-patel", name: "Robin Patel", image: "/creators/robin-patel.jpg" },
+  { id: "prakhar-vijayvargiya", name: "Prakhar Vijayvargiya", image: "/creators/prakhar-vijayvargiya.jpg" },
+  { id: "beyond-berry", name: "Beyond Berry", image: "/creators/beyond-berry.jpg" },
+  { id: "varun-upasani", name: "Varun Upasani", image: "/creators/varun-upasani.jpg" },
+  { id: "vishal-patel", name: "Vishal Patel", image: "/creators/vishal-patel.jpg" },
+  { id: "swan-unleashed", name: "Swan Unleashed", image: "/creators/swan-unleashed.jpg" },
+  { id: "the-dossier", name: "The Dossier", image: "/creators/the-dossier.jpg" },
+  { id: "nzm", name: "NZM", image: "/creators/nzm.jpg" },
 ];
 
 export const siteMetadata = {
