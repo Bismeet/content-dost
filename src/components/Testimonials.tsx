@@ -365,6 +365,10 @@ export default function Testimonials() {
     setActiveIndex(idx);
   };
 
+  if (testimonialsData.length === 0) {
+    return null;
+  }
+
   return (
     <section 
       id="testimonials" 

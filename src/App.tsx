@@ -6,7 +6,6 @@ import SelectedWork from './components/SelectedWork';
 import Process from './components/Process';
 import Results from './components/Results';
 import WhyContentDost from './components/WhyContentDost';
-import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import ProjectEnquiry from './components/ProjectEnquiry';
 import Footer from './components/Footer';
@@ -35,7 +34,6 @@ export default function App() {
               <Process />
               <Results />
               <WhyContentDost />
-              <Testimonials />
               <FAQ />
               <ProjectEnquiry />
               <Footer />

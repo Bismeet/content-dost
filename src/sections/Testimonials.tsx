@@ -31,6 +31,10 @@ export default function Testimonials() {
     };
   }, [isPaused, activeIndex]);
 
+  if (testimonialsData.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-24 bg-[#020202] relative border-b border-zinc-950 overflow-hidden">
       {/* Drifting Neon Glows */}

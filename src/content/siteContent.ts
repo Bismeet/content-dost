@@ -222,18 +222,8 @@ export const whyDostData = [
   }
 ];
 
-// Fallback testimonial structures that are ready for real client data
-export const testimonialsData: TestimonialItem[] = [
-  {
-    id: "test-placeholder",
-    name: "Verified Partner",
-    role: "Content Partner",
-    company: "Personal Brand",
-    content: "Client testimonials will appear here once approved. We are actively collecting feedback from early cohorts.",
-    achievement: "Development fallback",
-    isFallback: true
-  }
-];
+// Ready for real approved client testimonials
+export const testimonialsData: TestimonialItem[] = [];
 
 export const faqData: FAQItem[] = [
   {

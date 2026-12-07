@@ -1328,7 +1328,7 @@ section[id] {
   background: transparent !important;
   border-color: var(--cine-border-soft) !important;
 }
-#services, #process, #why-us, #faq { background: rgba(3, 3, 3, 0.16) !important; }
+#services, #process, #why-us { background: rgba(3, 3, 3, 0.16) !important; }
 
 /* Shared post-Hero effects. */
 .shooting-stars-layer {
