@@ -7695,6 +7695,8 @@ html[data-contact-editing] #contact .pulse-dot {
   gap: var(--wall-gap);
   width: 100%;
   padding: 0.35rem 0;
+  user-select: none;
+  touch-action: pan-y;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -7721,19 +7723,6 @@ html[data-contact-editing] #contact .pulse-dot {
   display: flex;
   width: max-content;
   will-change: transform;
-}
-
-.post-hero-site .creators-wall-row--left .creators-wall-track {
-  animation: creators-marquee-left 36s linear infinite;
-}
-
-.post-hero-site .creators-wall-row--right .creators-wall-track {
-  animation: creators-marquee-right 42s linear infinite;
-}
-
-.post-hero-site .creators-wall-row:hover .creators-wall-track,
-.post-hero-site .creators-wall-row:focus-within .creators-wall-track {
-  animation-play-state: paused;
 }
 
 .post-hero-site .creators-wall-group {
@@ -7886,24 +7875,6 @@ html[data-contact-editing] #contact .pulse-dot {
   transform: translateY(-1px);
 }
 
-@keyframes creators-marquee-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes creators-marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 @media (max-width: 767px) {
   .post-hero-site .creators-wall-section {
     padding: 3.5rem 0 3.25rem;
@@ -7939,31 +7910,6 @@ html[data-contact-editing] #contact .pulse-dot {
 
   .post-hero-site .creator-wall-card-meta {
     padding: 0.65rem 0.7rem 0.7rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .post-hero-site .creators-wall-stage {
-    -webkit-mask-image: none;
-    mask-image: none;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
-  }
-
-  .post-hero-site .creators-wall-row--left .creators-wall-track,
-  .post-hero-site .creators-wall-row--right .creators-wall-track {
-    animation: none;
-    width: 100%;
-    justify-content: center;
-  }
-
-  .post-hero-site .creators-wall-group[aria-hidden='true'] {
-    display: none;
-  }
-
-  .post-hero-site .creators-wall-group {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-right: 0;
   }
 }
 
